@@ -44,7 +44,11 @@ def add_item(year_month_now):
         return
     else:
         item = input("Enter the item name: ")
-        amount = float(input("Enter the amount spent: "))
+        try:
+            amount = float(input("Enter the amount spent: "))
+        except ValueError:
+            print("Invalid input. Please enter a valid amount.")
+            return
         with open('data.csv', 'a', newline='') as file:
             writer = csv.writer(file)
             writer.writerow([get_next_id(), year_month_now[0], year_month_now[1], year_month_now[2], item, amount])
@@ -128,9 +132,13 @@ def list_summary_time():
                 print("YYYY-Month not found in the data. Maybe recheck the format or time?")
 
 def update_item():
-    update_ID = input("Enter the item ID to update: ")
-    new_item = input("Enter the new item name: ")
-    new_amount = float(input("Enter the new amount spent: "))
+    try:
+        update_ID = input("Enter the item ID to update: ")
+        new_item = input("Enter the new item name: ")
+        new_amount = float(input("Enter the new amount spent: "))
+    except ValueError:
+        print("Invalid input. Please enter valid values.")
+        return
     with open('data.csv', 'r') as file: 
         if not os.path.exists('data.csv'):
             print("No data found.")
